@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Planeación Educativa - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Sistema de Planeación Educativa</h1>
+            </div>
+            <div class="user-info">
+                <span><i class="fas fa-user"></i> Docente: Elkin Bedoya</span>
+                <span><i class="fas fa-school"></i> Institución: Córdoba</span>
+            </div>
+        </header>
+
+        <!-- Dashboard Principal -->
+        <main class="dashboard">
+            <div class="welcome-section">
+                <h2><i class="fas fa-home"></i> Menú Principal</h2>
+                <p class="subtitle">Selecciona el tipo de planeación que deseas realizar</p>
+            </div>
+
+            <!-- Tipos de Planeación -->
+            <div class="planning-types">
+                <!-- Planeación Curricular -->
+                <div class="card macro-card">
+                    <div class="card-icon">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>PLANEACIÓN CURRICULAR (MACRO)</h3>
+                        <p class="card-description">
+                            Plan maestro por área y grado. Base para todo el trabajo docente. 
+                            Incluye EBC, DBA, matrices de referencia.
+                        </p>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="nuevaPlaneacionCurricular()">
+                                <i class="fas fa-plus-circle"></i> Nueva Planeación
+                            </button>
+                            <button class="btn btn-secondary" onclick="verPlaneacionesExistentes()">
+                                <i class="fas fa-list"></i> Ver Existentes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Planeación de Aula -->
+                <div class="card micro-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>PLANEACIÓN DE AULA (MICRO)</h3>
+                        <p class="card-description">
+                            Planes de clase específicos derivados de la planeación curricular. 
+                            Horas/días/semanales.
+                        </p>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="nuevoPlanClase()">
+                                <i class="fas fa-plus-circle"></i> Nuevo Plan de Clase
+                            </button>
+                            <button class="btn btn-secondary" onclick="verPlanesClase()">
+                                <i class="fas fa-list"></i> Ver Planes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen Institucional -->
+            <div class="summary-section">
+                <h3><i class="fas fa-chart-bar"></i> Resumen Institucional</h3>
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h4>15</h4>
+                            <p>Áreas activas</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-users-class"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h4>11</h4>
+                            <p>Grados cubiertos</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h4>165</h4>
+                            <p>Planes curriculares</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progreso Reciente -->
+            <div class="recent-section">
+                <h3><i class="fas fa-history"></i> Actividad Reciente</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <i class="fas fa-check-circle success"></i>
+                        <span>Plan de Matemáticas 5° generado - Hoy 10:30 AM</span>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-check-circle success"></i>
+                        <span>Planeación curricular de Ciencias actualizada - Ayer</span>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-sync-alt warning"></i>
+                        <span>Plan de Lenguaje 7° en revisión - 2 días</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Sistema de Planeación Educativa con IA &copy; 2024 - Departamento de Córdoba</p>
+            <p>Doctorado en Ciencias de la Educación - UTE</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

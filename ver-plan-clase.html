@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeación de Aula - Sistema de Planeación</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h1>Planeación de Aula (Micro)</h1>
+            </div>
+            <div class="progress-steps">
+                <div class="step active">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Origen</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Selección</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Personalización</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span class="step-label">Generación</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido Principal -->
+        <main class="form-container">
+            <!-- Paso 1: Origen -->
+            <section id="step1" class="form-step active">
+                <h2><i class="fas fa-source"></i> Paso 1: Origen del Plan de Clase</h2>
+                <p class="step-description">Selecciona cómo deseas crear tu plan de clase</p>
+
+                <div class="origin-options">
+                    <div class="origin-card">
+                        <div class="origin-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <div class="origin-content">
+                            <h3>Basado en Planeación Curricular Existente</h3>
+                            <p class="origin-description">
+                                <i class="fas fa-check-circle success"></i> Recomendado<br>
+                                Seleccionar de tabla curricular ya generada<br>
+                                Asegura alineación automática con EBC y DBA
+                            </p>
+                            <button class="btn btn-primary" onclick="seleccionarDeTabla()">
+                                <i class="fas fa-table"></i> Seleccionar de Tabla Curricular
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="origin-card">
+                        <div class="origin-icon">
+                            <i class="fas fa-pen"></i>
+                        </div>
+                        <div class="origin-content">
+                            <h3>Creación Directa</h3>
+                            <p class="origin-description">
+                                <i class="fas fa-info-circle warning"></i> Para casos especiales<br>
+                                No requiere planeación curricular previa<br>
+                                Debes especificar manualmente todos los componentes
+                            </p>
+                            <button class="btn btn-outline" onclick="creacionDirecta()">
+                                <i class="fas fa-plus"></i> Crear Plan Directamente
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>
+                        <strong>Recomendación:</strong> Para garantizar coherencia curricular, 
+                        se recomienda siempre partir de la planeación curricular macro. 
+                        Esto asegura que tu plan esté alineado con los Estándares Básicos de Competencias.
+                    </p>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStepAula(2)" id="btnNextStep1" disabled>
+                        <i class="fas fa-arrow-right"></i> Continuar con Selección
+                    </button>
+                </div>
+            </section>
+
+            <!-- Paso 2: Selección desde Tabla -->
+            <section id="step2" class="form-step">
+                <h2><i class="fas fa-mouse-pointer"></i> Paso 2: Selección desde Tabla Curricular</h2>
+                <p class="step-description">Selecciona los componentes curriculares base para tu plan</p>
+
+                <div class="search-section">
+                    <div class="form-group">
+                        <label for="buscarTabla">
+                            <i class="fas fa-search"></i> Buscar en tabla curricular:
+                        </label>
+                        <input type="text" id="buscarTabla" class="form-input" 
+                               placeholder="Ej: fracciones, grado 5, pensamiento numérico...">
+                    </div>
+                </div>
+
+                <div class="selected-component">
+                    <h4><i class="fas fa-check-square"></i> Componente Seleccionado:</h4>
+                    <div class="component-card">
+                        <div class="component-header">
+                            <i class="fas fa-star"></i>
+                            <h5>MATEMÁTICAS - GRADO 5°</h5>
+                        </div>
+                        <div class="component-details">
+                            <p><strong>Pensamiento:</strong> Numérico</p>
+                            <p><strong>EBC:</strong> EBC-M5-N3 - Utiliza fracciones para resolver problemas cotidianos</p>
+                            <p><strong>DBA:</strong> DBA-M5-07 (Suma fracciones), DBA-M5-08 (Identifica fracciones)</p>
+                            <p><strong>Evidencias:</strong> Resuelve problemas cotidianos con fracciones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-preview">
+                    <h4><i class="fas fa-list"></i> Tabla Curricular Disponible:</h4>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox"></th>
+                                    <th>Grado</th>
+                                    <th>Pensamiento</th>
+                                    <th>EBC</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>5°</td>
+                                    <td>Numérico</td>
+                                    <td>EBC-M5-N2</td>
+                                    <td>Opera con decimales en contextos cotidianos</td>
+                                </tr>
+                                <tr class="selected">
+                                    <td><input type="checkbox" checked></td>
+                                    <td>5°</td>
+                                    <td>Numérico</td>
+                                    <td>EBC-M5-N3</td>
+                                    <td>Utiliza fracciones para resolver problemas (SELECCIONADO)</td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>5°</td>
+                                    <td>Métrico</td>
+                                    <td>EBC-M5-M1</td>
+                                    <td>Medición con fracciones en situaciones reales</td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>5°</td>
+                                    <td>Espacial</td>
+                                    <td>EBC-M5-E1</td>
+                                    <td>Figuras geométricas y sus propiedades</td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>6°</td>
+                                    <td>Numérico</td>
+                                    <td>EBC-M6-N1</td>
+                                    <td>Números enteros en contextos diversos</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="table-info">Mostrando 5 de 128 filas • Puedes seleccionar múltiples filas para un plan integrado</p>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="prevStepAula(1)">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStepAula(3)">
+                        <i class="fas fa-arrow-right"></i> Siguiente: Personalizar
+                    </button>
+                </div>
+            </section>
+
+            <!-- Paso 3: Personalización -->
+            <section id="step3" class="form-step">
+                <h2><i class="fas fa-user-edit"></i> Paso 3: Personalización del Plan</h2>
+                <p class="step-description">Configura los detalles específicos de tu plan de clase</p>
+
+                <div class="summary-box">
+                    <h4>Componentes seleccionados de la tabla curricular:</h4>
+                    <ul>
+                        <li>EBC-M5-N3: Utiliza fracciones para resolver problemas cotidianos</li>
+                        <li>DBA-M5-07: Suma fracciones homogéneas</li>
+                        <li>DBA-M5-08: Identifica fracciones en contextos reales</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label for="temaEspecifico">
+                        <i class="fas fa-heading"></i> Tema específico del plan:
+                    </label>
+                    <input type="text" id="temaEspecifico" class="form-input" 
+                           value="Fracciones en la cocina: recetas y medidas">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> Tipo de Plan:</label>
+                    <div class="radio-group horizontal">
+                        <label class="radio-label">
+                            <input type="radio" name="tipoPlan">
+                            <span>Plan de 1-2 horas</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tipoPlan">
+                            <span>Plan de 3-4 horas</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tipoPlan" checked>
+                            <span>Plan semanal (5 horas)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tipoPlan">
+                            <span>Plan de unidad (10+ horas)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="duracion">
+                        <i class="fas fa-clock"></i> Duración total:
+                    </label>
+                    <input type="text" id="duracion" class="form-input" 
+                           value="5 horas distribuidas en la semana">
+                </div>
+
+                <div class="form-group">
+                    <label for="enfoque">
+                        <i class="fas fa-graduation-cap"></i> Enfoque Pedagógico:
+                    </label>
+                    <select id="enfoque" class="form-select">
+                        <option value="">-- Selecciona un enfoque --</option>
+                        <option value="proyectos" selected>Aprendizaje basado en proyectos</option>
+                        <option value="problemas">Aprendizaje basado en problemas</option>
+                        <option value="casos">Método de casos</option>
+                        <option value="aula-invertida">Aula invertida</option>
+                        <option value="tradicional">Enseñanza tradicional adaptada</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contexto">
+                        <i class="fas fa-map-marker-alt"></i> Contexto Específico:
+                    </label>
+                    <select id="contexto" class="form-select">
+                        <option value="">-- Selecciona un contexto --</option>
+                        <option value="rural" selected>Zona rural - Recursos limitados</option>
+                        <option value="urbano">Zona urbana - Recursos medios</option>
+                        <option value="urbano-avanzado">Zona urbana - Recursos avanzados</option>
+                        <option value="remoto">Zona remota - Sin conectividad</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="prevStepAula(2)">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStepAula(4)">
+                        <i class="fas fa-arrow-right"></i> Siguiente: Generación
+                    </button>
+                </div>
+            </section>
+
+            <!-- Paso 4: Generación -->
+            <section id="step4" class="form-step">
+                <h2><i class="fas fa-robot"></i> Paso 4: Generación con Agente Inteligente</h2>
+                <p class="step-description">Configura la generación automática del plan de clase</p>
+
+                <div class="summary-box detailed">
+                    <h4>Resumen de configuración:</h4>
+                    <ul>
+                        <li><strong>Origen:</strong> Planeación Curricular de Matemáticas 5°</li>
+                        <li><strong>Componentes:</strong> 1 EBC, 2 DBA seleccionados</li>
+                        <li><strong>Tipo:</strong> Plan semanal (5 horas)</li>
+                        <li><strong>Enfoque:</strong> Aprendizaje basado en proyectos</li>
+                        <li><strong>Contexto:</strong> Zona rural, recursos limitados</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-sliders-h"></i> Nivel de Detalle:</label>
+                    <div class="radio-group vertical">
+                        <label class="radio-label">
+                            <input type="radio" name="nivelDetalle">
+                            <span>
+                                <strong>Esquema básico</strong><br>
+                                <small>Solo estructura general del plan</small>
+                            </span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="nivelDetalle" checked>
+                            <span>
+                                <strong>Detallado con actividades específicas</strong><br>
+                                <small>Incluye actividades, materiales y tiempos (Recomendado)</small>
+                            </span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="nivelDetalle">
+                            <span>
+                                <strong>Muy detallado</strong><br>
+                                <small>Incluye materiales, tiempos exactos, rúbricas y evaluaciones</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-palette"></i> Estilo de Plan:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="estiloPlan">
+                            <span>Formal (para entrega oficial)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="estiloPlan" checked>
+                            <span>Práctico (para uso en aula)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="estiloPlan">
+                            <span>Creativo (con elementos visuales y dinamismo)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="instruccionesAula">
+                        <i class="fas fa-comment-alt"></i> Instrucciones Adicionales para el Agente:
+                    </label>
+                    <textarea id="instruccionesAula" class="form-textarea" rows="4" 
+                              placeholder="Ejemplo: Incluir actividades que usen materiales reciclables y del entorno inmediato. Priorizar trabajo en equipo y aplicación en situaciones reales de la comunidad."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="prevStepAula(3)">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button class="btn btn-success" onclick="generarPlanClase()">
+                        <i class="fas fa-bolt"></i> Generar Plan de Clase
+                    </button>
+                </div>
+            </section>
+
+            <!-- Resultado -->
+            <section id="stepResultAula" class="form-step result-step">
+                <div class="success-animation">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>¡Plan de Clase Generado Exitosamente!</h2>
+                    <p>Tu plan de clase ha sido creado por el Agente Inteligente y está listo para usar.</p>
+                </div>
+
+                <div class="plan-preview">
+                    <h4>Vista previa del plan generado:</h4>
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <h5>Plan de Clase: "Fracciones en la cocina: recetas y medidas"</h5>
+                            <span class="plan-badge">Matemáticas - Grado 5°</span>
+                        </div>
+                        <div class="plan-content">
+                            <p><strong>Duración:</strong> 5 horas semanales</p>
+                            <p><strong>EBC:</strong> EBC-M5-N3 - Utiliza fracciones para resolver problemas cotidianos</p>
+                            <p><strong>Actividades principales:</strong></p>
+                            <ul>
+                                <li>Medición de ingredientes usando fracciones</li>
+                                <li>Elaboración de recetas sencillas</li>
+                                <li>Trabajo en equipo para resolver problemas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="verPlanCompleto()">
+                        <i class="fas fa-eye"></i> Ver Plan Completo
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportarPlanPDF()">
+                        <i class="fas fa-file-pdf"></i> Exportar a PDF
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportarPlanWord()">
+                        <i class="fas fa-file-word"></i> Exportar a Word
+                    </button>
+                    <button class="btn btn-outline" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i> Volver al Dashboard
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="script-aula.js"></script>
+</body>
+</html>

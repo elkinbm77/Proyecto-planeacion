@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Clase - Sistema de Planeación</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para ver-plan-clase.html */
+        .plan-header-section {
+            background: linear-gradient(135deg, var(--primary-color), #3498db);
+            color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .plan-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .plan-title h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            flex: 1;
+        }
+        
+        .plan-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .plan-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .plan-actions-top {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .plan-tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .plan-tab {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .plan-tab:hover {
+            color: var(--primary-color);
+        }
+        
+        .plan-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--secondary-color);
+            background: #f8f9fa;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .plan-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section-header h3 {
+            color: var(--primary-color);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .edit-btn {
+            background: none;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-btn:hover {
+            background: var(--light-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .objective-card {
+            background: #e8f4fc;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+        
+        .objective-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .standards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .standard-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .standard-card h5 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .standard-badge {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .sequence-timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 30px 0;
+        }
+        
+        .sequence-timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 25px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--secondary-color);
+        }
+        
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .timeline-time {
+            background: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .material-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .material-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .evaluation-matrix {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .evaluation-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        .evaluation-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .evaluation-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .evaluation-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .ai-note {
+            background: #fffde7;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        
+        .ai-note i {
+            color: #ffc107;
+            margin-right: 10px;
+        }
+        
+        .teacher-notes {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .teacher-notes h4 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .note-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #c8e6c9;
+        }
+        
+        .note-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .note-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .note-content {
+            flex: 1;
+        }
+        
+        .note-author {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .note-date {
+            font-size: 0.8rem;
+            color: var(--gray-color);
+        }
+        
+        .plan-footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .plan-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status-draft {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-final {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-revision {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .generation-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .generation-info i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        
+        .resources-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        
+        .resource-item i {
+            color: var(--secondary-color);
+        }
+        
+        .differentiation-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+        
+        .differentiation-section h4 {
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .plan-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .plan-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+            
+            .plan-tab {
+                white-space: nowrap;
+                padding: 12px 20px;
+            }
+            
+            .standards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .materials-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .plan-footer-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h1>Plan de Clase Individual</h1>
+            </div>
+            <div class="user-info">
+                <span><i class="fas fa-user"></i> Docente: Elkin Bedoya</span>
+                <span><i class="fas fa-clock"></i> Última modificación: Hoy 10:30 AM</span>
+            </div>
+        </header>
+
+        <!-- Contenido Principal -->
+        <main class="dashboard" style="padding: 30px;">
+            <!-- Encabezado del Plan -->
+            <div class="plan-header-section">
+                <div class="plan-title">
+                    <h1>Fracciones en la cocina: recetas y medidas</h1>
+                    <div class="plan-meta">
+                        <div class="plan-badge">
+                            <i class="fas fa-book"></i>
+                            <span>Matemáticas</span>
+                        </div>
+                        <div class="plan-badge">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Grado 5°</span>
+                        </div>
+                        <div class="plan-badge">
+                            <i class="fas fa-clock"></i>
+                            <span>5 horas semanales</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="margin-bottom: 20px; opacity: 0.9;">
+                    Plan de clase generado por Agente Inteligente • Basado en Planeación Curricular de Matemáticas 5°<br>
+                    <small><i class="fas fa-robot"></i> Generado automáticamente y ajustado por el docente</small>
+                </p>
+                
+                <div class="plan-actions-top">
+                    <button class="btn btn-secondary" onclick="editarPlanCompleto()">
+                        <i class="fas fa-edit"></i> Editar Plan
+                    </button>
+                    <button class="btn btn-secondary" onclick="duplicarPlan()">
+                        <i class="fas fa-copy"></i> Duplicar
+                    </button>
+                    <button class="btn btn-primary" onclick="exportarPlan()">
+                        <i class="fas fa-file-export"></i> Exportar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs de Navegación -->
+            <div class="plan-tabs">
+                <button class="plan-tab active" onclick="mostrarTab('tab-resumen')">
+                    <i class="fas fa-home"></i> Resumen
+                </button>
+                <button class="plan-tab" onclick="mostrarTab('tab-objetivos')">
+                    <i class="fas fa-bullseye"></i> Objetivos
+                </button>
+                <button class="plan-tab" onclick="mostrarTab('tab-secuencia')">
+                    <i class="fas fa-list-ol"></i> Secuencia
+                </button>
+                <button class="plan-tab" onclick="mostrarTab('tab-recursos')">
+                    <i class="fas fa-tools"></i> Recursos
+                </button>
+                <button class="plan-tab" onclick="mostrarTab('tab-evaluacion')">
+                    <i class="fas fa-clipboard-check"></i> Evaluación
+                </button>
+                <button class="plan-tab" onclick="mostrarTab('tab-notas')">
+                    <i class="fas fa-sticky-note"></i> Notas
+                </button>
+            </div>
+
+            <!-- Tab 1: Resumen -->
+            <div id="tab-resumen" class="tab-content active">
+                <!-- Información de Generación -->
+                <div class="generation-info">
+                    <i class="fas fa-robot"></i>
+                    <strong>Generado por Agente Inteligente</strong> • 
+                    Enfoque: Aprendizaje basado en proyectos • 
+                    Contexto: Zona rural - Recursos limitados • 
+                    Fecha generación: 15 Nov 2024
+                </div>
+
+                <!-- Objetivo Principal -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-bullseye"></i> Objetivo Principal</h3>
+                        <button class="edit-btn" onclick="editarObjetivo()">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                    </div>
+                    <div class="objective-card">
+                        <h4><i class="fas fa-graduation-cap"></i> ¿Qué aprenderán los estudiantes?</h4>
+                        <p>Los estudiantes identificarán y utilizarán fracciones para medir ingredientes en recetas cotidianas, aplicando suma de fracciones homogéneas en contextos reales de su entorno rural.</p>
+                    </div>
+                </div>
+
+                <!-- Estándares Vinculados -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-link"></i> Estándares Vinculados</h3>
+                        <button class="edit-btn" onclick="editarEstándares()">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                    </div>
+                    
+                    <div class="standards-grid">
+                        <div class="standard-card">
+                            <h5><i class="fas fa-star"></i> Estándar Básico (EBC)</h5>
+                            <span class="standard-badge">EBC-M5-N3</span>
+                            <p>Utiliza fracciones para resolver problemas cotidianos en contextos significativos.</p>
+                        </div>
+                        
+                        <div class="standard-card">
+                            <h5><i class="fas fa-bookmark"></i> Derechos Básicos (DBA)</h5>
+                            <span class="standard-badge">DBA-M5-07</span>
+                            <span class="standard-badge">DBA-M5-08</span>
+                            <p>Suma fracciones homogéneas e identifica fracciones en contextos reales.</p>
+                        </div>
+                        
+                        <div class="standard-card">
+                            <h5><i class="fas fa-check-circle"></i> Evidencias Esperadas</h5>
+                            <p>Resuelve problemas cotidianos usando fracciones. Mide ingredientes con precisión usando fracciones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contexto y Enfoque -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-map-marker-alt"></i> Contexto y Enfoque</h3>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div>
+                            <h4><i class="fas fa-users"></i> Enfoque Pedagógico</h4>
+                            <p><strong>Aprendizaje Basado en Proyectos</strong></p>
+                            <p>Los estudiantes aprenderán haciendo, a través de un proyecto práctico de cocina que integra matemáticas y ciencias.</p>
+                        </div>
+                        
+                        <div>
+                            <h4><i class="fas fa-globe-americas"></i> Contexto Local</h4>
+                            <p><strong>Zona rural - Recursos limitados</strong></p>
+                            <p>Actividades adaptadas al contexto rural de Córdoba, usando materiales del entorno y situaciones cotidianas.</p>
+                        </div>
+                        
+                        <div>
+                            <h4><i class="fas fa-clock"></i> Distribución Temporal</h4>
+                            <p><strong>5 horas semanales</strong></p>
+                            <p>• 2 horas: Actividad práctica<br>• 2 horas: Desarrollo teórico<br>• 1 hora: Evaluación y reflexión</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nota del Agente IA -->
+                <div class="ai-note">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>Sugerencia del Agente Inteligente:</strong> Este plan está diseñado para ser implementado con materiales reciclables y del entorno inmediato. Se sugiere invitar a un miembro de la comunidad con experiencia en cocina tradicional para enriquecer la experiencia.
+                </div>
+            </div>
+
+            <!-- Tab 2: Objetivos y Competencias -->
+            <div id="tab-objetivos" class="tab-content">
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-bullseye"></i> Objetivos de Aprendizaje</h3>
+                        <button class="edit-btn" onclick="editarObjetivosDetallados()">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                    </div>
+                    
+                    <div class="standards-grid">
+                        <div class="standard-card">
+                            <h5><i class="fas fa-brain"></i> Objetivo Conceptual</h5>
+                            <p>Comprender el concepto de fracción como parte de un todo y su aplicación en mediciones cotidianas.</p>
+                            <ul>
+                                <li>Identificar fracciones en contextos reales</li>
+                                <li>Reconocer fracciones equivalentes</li>
+                                <li>Relacionar fracciones con medidas</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="standard-card">
+                            <h5><i class="fas fa-hands"></i> Objetivo Procedimental</h5>
+                            <p>Aplicar operaciones con fracciones en situaciones prácticas de medición y recetas.</p>
+                            <ul>
+                                <li>Sumar fracciones homogéneas</li>
+                                <li>Medir usando fracciones de taza</li>
+                                <li>Convertir entre fracciones</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="standard-card">
+                            <h5><i class="fas fa-heart"></i> Objetivo Actitudinal</h5>
+                            <p>Valorar la utilidad de las matemáticas en la vida cotidiana y el trabajo en equipo.</p>
+                            <ul>
+                                <li>Participar activamente en equipo</li>
+                                <li>Valorar la precisión en mediciones</li>
+                                <li>Reflexionar sobre el aprendizaje</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diferenciación -->
+                <div class="differentiation-section">
+                    <h4><i class="fas fa-users-cog"></i> Diferenciación para Diversidad Estudiantil</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 15px;">
+                        <div>
+                            <h5><i class="fas fa-rocket"></i> Para estudiantes avanzados</h5>
+                            <ul>
+                                <li>Desafío: Crear receta con fracciones complejas</li>
+                                <li>Extensión: Convertir medidas a decimales</li>
+                                <li>Liderazgo: Guiar a otros grupos</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h5><i class="fas fa-hands-helping"></i> Para estudiantes con dificultades</h5>
+                            <ul>
+                                <li>Materiales manipulativos concretos</li>
+                                <li>Guías paso a paso con imágenes</li>
+                                <li>Parejas de apoyo</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h5><i class="fas fa-wheelchair"></i> Ajustes para necesidades especiales</h5>
+                            <ul>
+                                <li>Materiales adaptados (tazas con agarre)</li>
+                                <li>Tiempo extendido para actividades</li>
+                                <li>Instrucciones multimodales</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competencias Transversales -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-puzzle-piece"></i> Competencias Transversales</h3>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                        <div style="text-align: center; padding: 15px; background: #f0f9ff; border-radius: 8px;">
+                            <i class="fas fa-users" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+                            <h5>Trabajo en Equipo</h5>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 15px; background: #f0f9ff; border-radius: 8px;">
+                            <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+                            <h5>Resolución de Problemas</h5>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 15px; background: #f0f9ff; border-radius: 8px;">
+                            <i class="fas fa-comments" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+                            <h5>Comunicación Efectiva</h5>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 15px; background: #f0f9ff; border-radius: 8px;">
+                            <i class="fas fa-recycle" style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+                            <h5>Sostenibilidad</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Secuencia Didáctica -->
+            <div id="tab-secuencia" class="tab-content">
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-road"></i> Secuencia Didáctica - 5 Horas</h3>
+                        <button class="edit-btn" onclick="editarSecuencia()">
+                            <i class="fas fa-edit"></i> Reorganizar
+                        </button>
+                    </div>
+                    
+                    <div class="sequence-timeline">
+                        <!-- Sesión 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div class="timeline-title">
+                                    <i class="fas fa-play-circle"></i>
+                                    <span>Sesión 1: Exploración (1 hora)</span>
+                                </div>
+                                <div class="timeline-time">Día 1 - 60 min</div>
+                            </div>
+                            <h5>Actividad: "¿Qué son las fracciones en la cocina?"</h5>
+                            <p><strong>Descripción:</strong> Mostrar recetas reales y preguntar: ¿Cómo medir 1/2 taza de agua? ¿Y 1/4 de taza de azúcar?</p>
+                            <p><strong>Actividades:</strong></p>
+                            <ul>
+                                <li>Lluvia de ideas sobre medidas en cocina</li>
+                                <li>Manipulación de tazas medidoras</li>
+                                <li>Identificación de fracciones en recetas</li>
+                            </ul>
+                            <p><strong>Evaluación formativa:</strong> Observación de participación y comprensión inicial.</p>
+                        </div>
+                        
+                        <!-- Sesión 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div class="timeline-title">
+                                    <i class="fas fa-utensils"></i>
+                                    <span>Sesión 2: Práctica (2 horas)</span>
+                                </div>
+                                <div class="timeline-time">Día 2 - 120 min</div>
+                            </div>
+                            <h5>Actividad: "Medimos y preparamos"</h5>
+                            <p><strong>Descripción:</strong> En grupos, los estudiantes miden ingredientes reales usando tazas medidoras con fracciones.</p>
+                            <p><strong>Problema a resolver:</strong> "Si necesito 1/2 taza pero solo tengo taza de 1/4, ¿cuántas necesito?"</p>
+                            <p><strong>Materiales:</strong> Ingredientes básicos (agua, azúcar, harina), tazas medidoras, balanza.</p>
+                            <p><strong>Roles en equipo:</strong> Medidor, anotador, verificador, presentador.</p>
+                        </div>
+                        
+                        <!-- Sesión 3 -->
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div class="timeline-title">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>Sesión 3: Análisis (1 hora)</span>
+                                </div>
+                                <div class="timeline-time">Día 3 - 60 min</div>
+                            </div>
+                            <h5>Actividad: "Registramos y analizamos"</h5>
+                            <p><strong>Descripción:</strong> Cada grupo registra sus mediciones en una tabla y analiza los resultados.</p>
+                            <p><strong>Preguntas guía:</strong></p>
+                            <ul>
+                                <li>¿Cuántas tazas de 1/4 necesitas para hacer 1 taza completa?</li>
+                                <li>¿Cómo sumar 1/2 + 1/4?</li>
+                                <li>¿Qué fracción de taza es más precisa para medir?</li>
+                            </ul>
+                            <p><strong>Producto:</strong> Tabla de mediciones grupales.</p>
+                        </div>
+                        
+                        <!-- Sesión 4 -->
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <div class="timeline-title">
+                                    <i class="fas fa-users"></i>
+                                    <span>Sesión 4: Socialización (1 hora)</span>
+                                </div>
+                                <div class="timeline-time">Día 4 - 60 min</div>
+                            </div>
+                            <h5>Actividad: "Compartimos nuestro aprendizaje"</h5>
+                            <p><strong>Descripción:</strong> Cada grupo presenta sus hallazgos y receta creada.</p>
+                            <p><strong>Estructura de presentación:</strong></p>
+                            <ul>
+                                <li>Problema resuelto (2 min)</li>
+                                <li>Procedimiento usado (3 min)</li>
+                                <li>Resultados y aprendizaje (2 min)</li>
+                            </ul>
+                            <p><strong>Reflexión final:</strong> ¿Dónde más usamos fracciones en la vida diaria?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gestión del Tiempo -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-clock"></i> Gestión del Tiempo</h3>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 15px;">
+                        <div style="text-align: center; padding: 20px; background: #e8f5e9; border-radius: 8px;">
+                            <h4>60 min</h4>
+                            <p><strong>Inicio</strong><br>Activación y exploración</p>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 20px; background: #e3f2fd; border-radius: 8px;">
+                            <h4>120 min</h4>
+                            <p><strong>Desarrollo</strong><br>Práctica guiada</p>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 20px; background: #fff3e0; border-radius: 8px;">
+                            <h4>60 min</h4>
+                            <p><strong>Análisis</strong><br>Procesamiento de información</p>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 20px; background: #f3e5f5; border-radius: 8px;">
+                            <h4>60 min</h4>
+                            <p><strong>Cierre</strong><br>Socialización y evaluación</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Recursos y Materiales -->
+            <div id="tab-recursos" class="tab-content">
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-box-open"></i> Recursos y Materiales</h3>
+                        <button class="edit-btn" onclick="editarRecursos()">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 15px; color: var(--primary-color);">
+                        <i class="fas fa-check-circle" style="color: var(--success-color);"></i> 
+                        Materiales Disponibles (Contexto Rural)
+                    </h4>
+                    
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-weight"></i>
+                            </div>
+                            <h5>Tazas Medidoras</h5>
+                            <p>Con marcas de 1/2, 1/4, 1/3</p>
+                            <small>5 sets (uno por grupo)</small>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h5>Ingredientes Reales</h5>
+                            <p>Agua, azúcar, harina, sal</p>
+                            <small>Cantidades básicas</small>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h5>Material Reciclable</h5>
+                            <p>Botellas, envases, cartón</p>
+                            <small>Para crear medidores</small>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-clipboard"></i>
+                            </div>
+                            <h5>Hojas de Registro</h5>
+                            <p>Formatos impresos</p>
+                            <small>Tablas de medición</small>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h5>Recetas Impresas</h5>
+                            <p>Ejemplos sencillos</p>
+                            <small>Con medidas en fracciones</small>
+                        </div>
+                        
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-chalkboard"></i>
+                            </div>
+                            <h5>Pizarrón/Marcadores</h5>
+                            <p>Para explicaciones</p>
+                            <small>Uso compartido</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recursos Digitales -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-laptop"></i> Recursos Digitales (Opcional)</h3>
+                    </div>
+                    
+                    <div class="resources-list">
+                        <div class="resource-item">
+                            <i class="fas fa-video"></i>
+                            <div>
+                                <strong>Video: "Fracciones en la cocina"</strong>
+                                <p>Duración: 5 min • YouTube</p>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <i class="fas fa-gamepad"></i>
+                            <div>
+                                <strong>Juego interactivo: "Fraction Chef"</strong>
+                                <p>Disponible en Colombia Aprende</p>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <i class="fas fa-images"></i>
+                            <div>
+                                <strong>Presentación: "Medición con fracciones"</strong>
+                                <p>10 diapositivas • Google Slides</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-note" style="margin-top: 20px;">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Nota:</strong> Estos recursos digitales son opcionales y adaptables según la conectividad disponible. En caso de no tener acceso, todas las actividades pueden realizarse de forma física y manipulativa.
+                    </div>
+                </div>
+
+                <!-- Organización del Aula -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-chalkboard-teacher"></i> Organización del Aula</h3>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+                        <div>
+                            <h5><i class="fas fa-users"></i> Distribución de Grupos</h5>
+                            <ul>
+                                <li>4 grupos de 5 estudiantes</li>
+                                <li>Cada grupo en una estación</li>
+                                <li>Roles rotativos por sesión</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h5><i class="fas fa-boxes"></i> Distribución de Materiales</h5>
+                            <ul>
+                                <li>Set completo por grupo</li>
+                                <li>Materiales en cajas organizadas</li>
+                                <li>Lista de verificación por grupo</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h5><i class="fas fa-broom"></i> Logística y Limpieza</h5>
+                            <ul>
+                                <li>5 min para organización inicial</li>
+                                <li>10 min para limpieza final</li>
+                                <li>Rotación de responsables</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Evaluación -->
+            <div id="tab-evaluacion" class="tab-content">
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-clipboard-check"></i> Estrategias de Evaluación</h3>
+                        <button class="edit-btn" onclick="editarEvaluacion()">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+                        <div style="padding: 20px; background: #e8f4fc; border-radius: 8px;">
+                            <h5><i class="fas fa-search"></i> Evaluación Diagnóstica</h5>
+                            <p><strong>Actividad:</strong> Lluvia de ideas inicial</p>
+                            <p><strong>Instrumento:</strong> Lista de observación</p>
+                            <p><strong>Propósito:</strong> Identificar conocimientos previos</p>
+                        </div>
+                        
+                        <div style="padding: 20px; background: #e8f4fc; border-radius: 8px;">
+                            <h5><i class="fas fa-spinner"></i> Evaluación Formativa</h5>
+                            <p><strong>Actividad:</strong> Guías de trabajo en grupo</p>
+                            <p><strong>Instrumento:</strong> Rúbrica de observación</p>
+                            <p><strong>Propósito:</strong> Acompañar el proceso</p>
+                        </div>
+                        
+                        <div style="padding: 20px; background: #e8f4fc; border-radius: 8px;">
+                            <h5><i class="fas fa-flag-checkered"></i> Evaluación Sumativa</h5>
+                            <p><strong>Actividad:</strong> Presentación final</p>
+                            <p><strong>Instrumento:</strong> Rúbrica de presentación</p>
+                            <p><strong>Propósito:</strong> Valorar logros finales</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rúbrica de Evaluación -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-table"></i> Rúbrica de Evaluación</h3>
+                    </div>
+                    
+                    <div class="evaluation-matrix">
+                        <table class="evaluation-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterio</th>
+                                    <th>Excelente (4)</th>
+                                    <th>Bueno (3)</th>
+                                    <th>Regular (2)</th>
+                                    <th>Por Mejorar (1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Precisión en mediciones</strong></td>
+                                    <td>Mide con exactitud usando fracciones correctamente</td>
+                                    <td>Mide con pequeñas imprecisiones</td>
+                                    <td>Comete errores frecuentes en medición</td>
+                                    <td>No logra medir usando fracciones</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Trabajo en equipo</strong></td>
+                                    <td>Participa activamente y apoya a compañeros</td>
+                                    <td>Participa pero con limitada colaboración</td>
+                                    <td>Participa solo cuando se le solicita</td>
+                                    <td>No participa en actividades grupales</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Resolución de problemas</strong></td>
+                                    <td>Resuelve problemas complejos con fracciones</td>
+                                    <td>Resuelve problemas básicos</td>
+                                    <td>Necesita ayuda para resolver problemas</td>
+                                    <td>No resuelve problemas planteados</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Presentación de resultados</strong></td>
+                                    <td>Explica claramente proceso y resultados</td>
+                                    <td>Explica con algunas dificultades</td>
+                                    <td>Explica con ayuda del docente</td>
+                                    <td>No logra explicar el proceso</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <p><strong>Ponderación:</strong> Precisión (40%) + Trabajo equipo (20%) + Resolución problemas (30%) + Presentación (10%) = 100%</p>
+                        <p><strong>Escala de calificación:</strong> 16-14 puntos = Excelente, 13-11 = Bueno, 10-8 = Regular, 7 o menos = Por Mejorar</p>
+                    </div>
+                </div>
+
+                <!-- Instrumentos de Evaluación -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-tools"></i> Instrumentos de Evaluación</h3>
+                    </div>
+                    
+                    <div class="resources-list">
+                        <div class="resource-item">
+                            <i class="fas fa-clipboard-list"></i>
+                            <div>
+                                <strong>Lista de cotejo - Mediciones</strong>
+                                <p>Verifica dominio de tazas medidoras</p>
+                                <a href="#" style="font-size: 0.9rem;">Descargar plantilla</a>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <i class="fas fa-star-half-alt"></i>
+                            <div>
+                                <strong>Rúbrica - Presentación grupal</strong>
+                                <p>Evalúa comunicación y organización</p>
+                                <a href="#" style="font-size: 0.9rem;">Descargar plantilla</a>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <i class="fas fa-file-alt"></i>
+                            <div>
+                                <strong>Hoja de trabajo - Problemas</strong>
+                                <p>Ejercicios de aplicación de fracciones</p>
+                                <a href="#" style="font-size: 0.9rem;">Descargar plantilla</a>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <i class="fas fa-comments"></i>
+                            <div>
+                                <strong>Guía de autoevaluación</strong>
+                                <p>Reflexión del estudiante sobre su aprendizaje</p>
+                                <a href="#" style="font-size: 0.9rem;">Descargar plantilla</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 6: Notas y Ajustes -->
+            <div id="tab-notas" class="tab-content">
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-sticky-note"></i> Notas del Docente</h3>
+                        <button class="edit-btn" onclick="agregarNota()">
+                            <i class="fas fa-plus"></i> Agregar Nota
+                        </button>
+                    </div>
+                    
+                    <div class="teacher-notes">
+                        <h4><i class="fas fa-user-edit"></i> Ajustes y Observaciones</h4>
+                        
+                        <div class="note-item">
+                            <div class="note-avatar">EB</div>
+                            <div class="note-content">
+                                <div class="note-author">Elkin Bedoya</div>
+                                <div class="note-date">Hoy 10:30 AM • Ajuste de materiales</div>
+                                <p>Agregar material reciclado adicional: envases de yogurt vacíos para practicar mediciones. Los estudiantes pueden traer de casa.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="note-item">
+                            <div class="note-avatar">EB</div>
+                            <div class="note-content">
+                                <div class="note-author">Elkin Bedoya</div>
+                                <div class="note-date">Ayer 15:45 PM • Diferenciación</div>
+                                <p>Para el estudiante con dificultades motrices, preparar tazas con agarres adaptados usando cinta antideslizante.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="note-item">
+                            <div class="note-avatar">EB</div>
+                            <div class="note-content">
+                                <div class="note-author">Elkin Bedoya</div>
+                                <div class="note-date">15 Nov 2024 • Implementación</div>
+                                <p>Plan implementado exitosamente. Los estudiantes mostraron alto engagement. Sugerencia para próximas veces: incluir recetas de la cultura local (panelitas, cocadas).</p>
+                            </div>
+                        </div>
+                        
+                        <div class="note-item">
+                            <div class="note-avatar">AI</div>
+                            <div class="note-content">
+                                <div class="note-author">Agente Inteligente</div>
+                                <div class="note-date">15 Nov 2024 • Generación inicial</div>
+                                <p>Plan generado automáticamente basado en EBC-M5-N3 y contexto rural de Córdoba. Se priorizaron actividades prácticas con materiales accesibles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sugerencias de Mejora -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-lightbulb"></i> Sugerencias de Mejora</h3>
+                        <button class="edit-btn" onclick="solicitarSugerencias()">
+                            <i class="fas fa-robot"></i> Nueva Sugerencia IA
+                        </button>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+                        <div style="padding: 20px; background: #fff3cd; border-radius: 8px;">
+                            <h5><i class="fas fa-chart-line"></i> Para próximas implementaciones</h5>
+                            <ul>
+                                <li>Incluir recetas de la cultura afrocolombiana de Córdoba</li>
+                                <li>Invitar a abuelos de la comunidad para compartir saberes</li>
+                                <li>Crecer huerto escolar para usar ingredientes propios</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="padding: 20px; background: #d4edda; border-radius: 8px;">
+                            <h5><i class="fas fa-expand-arrows-alt"></i> Posibles extensiones</h5>
+                            <ul>
+                                <li>Proyecto interdisciplinar con Ciencias (nutrición)</li>
+                                <li>Feria matemática para compartir con otras aulas</li>
+                                <li>Crear recetario digital con mediciones en fracciones</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial de Versiones -->
+                <div class="plan-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-history"></i> Historial de Versiones</h3>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #f8f9fa;">
+                                    <th style="padding: 10px; text-align: left;">Versión</th>
+                                    <th style="padding: 10px; text-align: left;">Fecha</th>
+                                    <th style="padding: 10px; text-align: left;">Cambios</th>
+                                    <th style="padding: 10px; text-align: left;">Autor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">v1.2</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">Hoy 10:30 AM</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">Ajuste de materiales y diferenciación</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">Elkin Bedoya</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">v1.1</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">Ayer 15:45 PM</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">Notas de implementación agregadas</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">Elkin Bedoya</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">v1.0</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">15 Nov 2024</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">Versión inicial generada por IA</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid #eee;">Agente Inteligente</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pie de página del plan -->
+            <div class="plan-footer-actions">
+                <div class="plan-status">
+                    <span>Estado:</span>
+                    <span class="status-badge status-final">Finalizado</span>
+                    <span style="font-size: 0.9rem; color: var(--gray-color);">
+                        <i class="fas fa-calendar-check"></i> Programado para: Semana 12, 2025
+                    </span>
+                </div>
+                
+                <div>
+                    <button class="btn btn-secondary" onclick="compartirPlan()">
+                        <i class="fas fa-share-alt"></i> Compartir
+                    </button>
+                    <button class="btn btn-primary" onclick="implementarPlan()">
+                        <i class="fas fa-play-circle"></i> Marcar como Implementado
+                    </button>
+                    <button class="btn btn-outline" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i> Volver al Dashboard
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para notas -->
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sticky-note"></i> Agregar Nueva Nota</h3>
+                <button class="modal-close" onclick="cerrarNoteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Tipo de nota:</label>
+                    <select class="form-select">
+                        <option>Ajuste de materiales</option>
+                        <option>Diferenciación</option>
+                        <option>Observación de implementación</option>
+                        <option>Sugerencia de mejora</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nota:</label>
+                    <textarea class="form-textarea" rows="6" placeholder="Escribe tu nota aquí..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarNoteModal()">Cancelar</button>
+                <button class="btn btn-primary">Guardar Nota</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Script específico para ver-plan-clase.html
+        function mostrarTab(tabId) {
+            // Ocultar todas las pestañas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Desactivar todos los botones de pestaña
+            document.querySelectorAll('.plan-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar la pestaña seleccionada
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activar el botón correspondiente
+            event.currentTarget.classList.add('active');
+            
+            // Scroll suave al inicio del contenido
+            document.getElementById(tabId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // Funciones de edición
+        function editarPlanCompleto() {
+            showNotification('Redirigiendo a editor de plan...', 'info');
+            // En implementación real: redirigir a editor
+        }
+        
+        function editarObjetivo() {
+            showNotification('Editando objetivo principal...', 'info');
+        }
+        
+        function editarEstándares() {
+            showNotification('Editando estándares vinculados...', 'info');
+        }
+        
+        function editarObjetivosDetallados() {
+            showNotification('Editando objetivos detallados...', 'info');
+        }
+        
+        function editarSecuencia() {
+            showNotification('Editando secuencia didáctica...', 'info');
+        }
+        
+        function editarRecursos() {
+            showNotification('Editando recursos y materiales...', 'info');
+        }
+        
+        function editarEvaluacion() {
+            showNotification('Editando estrategias de evaluación...', 'info');
+        }
+        
+        function duplicarPlan() {
+            if (confirm('¿Deseas duplicar este plan de clase? Se creará una copia editable.')) {
+                showNotification('Duplicando plan de clase...', 'success');
+            }
+        }
+        
+        function exportarPlan() {
+            const exportOptions = `
+                <div style="padding: 20px;">
+                    <h4 style="margin-bottom: 15px;">Exportar Plan de Clase</h4>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="btn btn-secondary" onclick="exportarFormato('pdf')" style="justify-content: flex-start;">
+                            <i class="fas fa-file-pdf"></i> PDF (para imprimir)
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportarFormato('word')" style="justify-content: flex-start;">
+                            <i class="fas fa-file-word"></i> Word (para editar)
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportarFormato('excel')" style="justify-content: flex-start;">
+                            <i class="fas fa-file-excel"></i> Excel (para datos)
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportarFormato('html')" style="justify-content: flex-start;">
+                            <i class="fas fa-code"></i> HTML (para web)
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showCustomModal('Exportar Plan', exportOptions);
+        }
+        
+        function exportarFormato(formato) {
+            showNotification(`Exportando plan en formato ${formato.toUpperCase()}...`, 'info');
+            cerrarModal();
+        }
+        
+        function compartirPlan() {
+            const shareOptions = `
+                <div style="padding: 20px;">
+                    <h4 style="margin-bottom: 15px;">Compartir Plan de Clase</h4>
+                    <div class="form-group">
+                        <label>Compartir con:</label>
+                        <select class="form-select" style="margin-bottom: 15px;">
+                            <option>Otros docentes de Matemáticas</option>
+                            <option>Coordinación académica</option>
+                            <option>Todos los docentes de la institución</option>
+                            <option>Docentes específicos...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje (opcional):</label>
+                        <textarea class="form-textarea" rows="3" placeholder="Agrega un mensaje..."></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button class="btn btn-primary" onclick="compartirPlanConfirmar()" style="flex: 1;">
+                            <i class="fas fa-share-alt"></i> Compartir
+                        </button>
+                        <button class="btn btn-secondary" onclick="cerrarModal()" style="flex: 1;">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showCustomModal('Compartir Plan', shareOptions);
+        }
+        
+        function compartirPlanConfirmar() {
+            showNotification('Plan compartido exitosamente', 'success');
+            cerrarModal();
+        }
+        
+        function implementarPlan() {
+            if (confirm('¿Marcar este plan como implementado? Esto cambiará su estado a "Completado".')) {
+                showNotification('Plan marcado como implementado', 'success');
+                // En implementación real: actualizar estado en base de datos
+            }
+        }
+        
+        // Funciones para notas
+        function agregarNota() {
+            document.getElementById('noteModal').style.display = 'block';
+        }
+        
+        function cerrarNoteModal() {
+            document.getElementById('noteModal').style.display = 'none';
+        }
+        
+        function solicitarSugerencias() {
+            showNotification('Solicitando sugerencias al Agente Inteligente...', 'info');
+            // Simular carga de IA
+            setTimeout(() => {
+                showNotification('Nuevas sugerencias generadas por IA. Revisa la pestaña de Notas.', 'success');
+            }, 2000);
+        }
+        
+        // Funciones de modal genérico
+        function showCustomModal(title, content) {
+            // Crear modal dinámico
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.id = 'customModal';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 500px;">
+                    <div class="modal-header">
+                        <h3>${title}</h3>
+                        <button class="modal-close" onclick="cerrarCustomModal()">&times;</button>
+                    </div>
+                    ${content}
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.style.display = 'block';
+        }
+        
+        function cerrarCustomModal() {
+            const modal = document.getElementById('customModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        function cerrarModal() {
+            cerrarCustomModal();
+            cerrarNoteModal();
+        }
+        
+        // Estilos para modales dinámicos
+        const modalStyles = document.createElement('style');
+        modalStyles.textContent = `
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0,0,0,0.5);
+            }
+            
+            .modal-content {
+                background-color: white;
+                margin: 10% auto;
+                padding: 0;
+                width: 90%;
+                max-width: 600px;
+                border-radius: var(--border-radius);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                animation: modalFadeIn 0.3s;
+            }
+            
+            @keyframes modalFadeIn {
+                from { opacity: 0; transform: translateY(-50px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            .modal-header {
+                padding: 20px;
+                background: var(--primary-color);
+                color: white;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-radius: var(--border-radius) var(--border-radius) 0 0;
+            }
+            
+            .modal-close {
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-footer {
+                padding: 20px;
+                border-top: 1px solid #eee;
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+            }
+        `;
+        document.head.appendChild(modalStyles);
+        
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                cerrarModal();
+            }
+        };
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Asegurar que la primera pestaña esté activa
+            mostrarTab('tab-resumen');
+            
+            // Agregar animación a las tarjetas
+            document.querySelectorAll('.material-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.style.animation = 'fadeInUp 0.5s ease forwards';
+            });
+            
+            // Agregar estilos de animación
+            const animationStyles = document.createElement('style');
+            animationStyles.textContent = `
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `;
+            document.head.appendChild(animationStyles);
+        });
+    </script>
+</body>
+</html>

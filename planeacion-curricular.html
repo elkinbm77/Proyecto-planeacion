@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeación Curricular - Sistema de Planeación</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h1>Planeación Curricular (Macro)</h1>
+            </div>
+            <div class="progress-steps">
+                <div class="step active">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Configuración</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Componentes</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Generación</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido Principal -->
+        <main class="form-container">
+            <!-- Paso 1: Configuración -->
+            <section id="step1" class="form-step active">
+                <h2><i class="fas fa-cog"></i> Paso 1: Configuración Inicial</h2>
+                <p class="step-description">Define los parámetros básicos de la planeación curricular</p>
+
+                <div class="form-group">
+                    <label for="area">
+                        <i class="fas fa-book"></i> Selecciona el Área:
+                    </label>
+                    <select id="area" class="form-select">
+                        <option value="">-- Selecciona un área --</option>
+                        <option value="matematicas">Matemáticas</option>
+                        <option value="lenguaje">Lengua Castellana</option>
+                        <option value="ciencias">Ciencias Naturales</option>
+                        <option value="sociales">Ciencias Sociales</option>
+                        <option value="ingles">Inglés</option>
+                        <option value="tecnologia">Tecnología e Informática</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gradoDesde">
+                        <i class="fas fa-user-graduate"></i> Rango de Grados:
+                    </label>
+                    <div class="range-group">
+                        <select id="gradoDesde" class="form-select">
+                            <option value="1">Desde: Grado 1°</option>
+                            <option value="2">Grado 2°</option>
+                            <option value="3">Grado 3°</option>
+                            <option value="4">Grado 4°</option>
+                            <option value="5">Grado 5°</option>
+                            <option value="6">Grado 6°</option>
+                            <option value="7">Grado 7°</option>
+                            <option value="8">Grado 8°</option>
+                            <option value="9">Grado 9°</option>
+                            <option value="10">Grado 10°</option>
+                            <option value="11">Grado 11°</option>
+                        </select>
+                        <span class="range-separator">a</span>
+                        <select id="gradoHasta" class="form-select">
+                            <option value="5">Hasta: Grado 5°</option>
+                            <option value="6">Grado 6°</option>
+                            <option value="7">Grado 7°</option>
+                            <option value="8">Grado 8°</option>
+                            <option value="9">Grado 9°</option>
+                            <option value="10">Grado 10°</option>
+                            <option value="11">Grado 11°</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="todosGrados">
+                            <span>Todos los grados (1° - 11°)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="periodo">
+                        <i class="fas fa-calendar-alt"></i> Período Académico:
+                    </label>
+                    <input type="number" id="periodo" class="form-input" value="2025" min="2024" max="2030">
+                </div>
+
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Esta planeación generará la tabla madre con todos los EBC, DBA, matrices de referencia para el área seleccionada.</p>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep(2)">
+                        <i class="fas fa-arrow-right"></i> Siguiente
+                    </button>
+                </div>
+            </section>
+
+            <!-- Paso 2: Componentes -->
+            <section id="step2" class="form-step">
+                <h2><i class="fas fa-layer-group"></i> Paso 2: Estructura de la Tabla Curricular</h2>
+                <p class="step-description">Selecciona los componentes a incluir en la tabla</p>
+
+                <div class="summary-box">
+                    <h4>Resumen seleccionado:</h4>
+                    <p id="resumenSeleccionado">Área: Matemáticas - Grados: 1° a 5°</p>
+                </div>
+
+                <div class="components-section">
+                    <h4><i class="fas fa-check-circle"></i> Componentes Obligatorios:</h4>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label large">
+                            <input type="checkbox" checked disabled>
+                            <span><strong>Área</strong> (siempre incluido)</span>
+                        </label>
+                        <label class="checkbox-label large">
+                            <input type="checkbox" checked disabled>
+                            <span><strong>Grado</strong> (siempre incluido)</span>
+                        </label>
+                        <label class="checkbox-label large">
+                            <input type="checkbox" checked>
+                            <span><strong>Estándar Básico (EBC)</strong></span>
+                        </label>
+                        <label class="checkbox-label large">
+                            <input type="checkbox" checked>
+                            <span><strong>Pensamiento/Habilidad</strong></span>
+                        </label>
+                        <label class="checkbox-label large">
+                            <input type="checkbox" checked>
+                            <span><strong>DBA (Derecho Básico)</strong></span>
+                        </label>
+                        <label class="checkbox-label large">
+                            <input type="checkbox" checked>
+                            <span><strong>Evidencias de Aprendizaje</strong></span>
+                        </label>
+                    </div>
+
+                    <h4><i class="fas fa-plus-circle"></i> Componentes Adicionales:</h4>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Matriz de Referencia</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Indicadores de Desempeño</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Contenidos/Temas</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Estrategias Metodológicas</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Estrategias Evaluativas</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Recursos Pedagógicos</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Tiempo Estimado</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Competencias Transversales</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-sitemap"></i> Estructuración:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="estructura" checked>
+                            <span>Por Pensamientos (Matemáticas: Numérico, Espacial, etc.)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="estructura">
+                            <span>Por Habilidades (Lenguaje: Comunicativa, Literaria, etc.)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="estructura">
+                            <span>Por Unidades Temáticas</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="estructura">
+                            <span>Por Períodos Académicos</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="prevStep(1)">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep(3)">
+                        <i class="fas fa-arrow-right"></i> Siguiente
+                    </button>
+                </div>
+            </section>
+
+            <!-- Paso 3: Generación -->
+            <section id="step3" class="form-step">
+                <h2><i class="fas fa-robot"></i> Paso 3: Generación con Agente Inteligente</h2>
+                <p class="step-description">Configura la generación automática de la tabla curricular</p>
+
+                <div class="summary-box detailed">
+                    <h4>Resumen completo:</h4>
+                    <ul>
+                        <li><strong>Área:</strong> <span id="resumenArea">Matemáticas</span></li>
+                        <li><strong>Grados:</strong> <span id="resumenGrados">1° a 5°</span></li>
+                        <li><strong>Componentes:</strong> <span id="resumenComponentes">8 columnas en tabla</span></li>
+                        <li><strong>Estructura:</strong> <span id="resumenEstructura">Organizada por Pensamientos</span></li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-sliders-h"></i> Modo de Generación:</label>
+                    <div class="radio-group vertical">
+                        <label class="radio-label">
+                            <input type="radio" name="modoGeneracion" checked>
+                            <span>
+                                <strong>Generación Completa con IA (Recomendado)</strong><br>
+                                <small>El agente analizará todos los EBC, DBA y matrices oficiales y creará la estructura completa automáticamente.</small>
+                            </span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="modoGeneracion">
+                            <span>
+                                <strong>Generación Asistida Paso a Paso</strong><br>
+                                <small>Usted selecciona cada componente y el agente sugiere opciones.</small>
+                            </span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="modoGeneracion">
+                            <span>
+                                <strong>Cargar Plantilla y Adaptar</strong><br>
+                                <small>Subir archivo Excel existente para mejorarlo con IA.</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="instrucciones">
+                        <i class="fas fa-comment-alt"></i> Instrucciones Específicas para el Agente:
+                    </label>
+                    <textarea id="instrucciones" class="form-textarea" rows="4" placeholder="Ejemplo: Contexto: Escuelas públicas del Departamento de Córdoba, principalmente zonas rurales. Enfatizar aplicaciones prácticas y contextualizadas al entorno local."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="prevStep(2)">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <button class="btn btn-success" onclick="generarTablaCurricular()">
+                        <i class="fas fa-bolt"></i> Generar Tabla Curricular
+                    </button>
+                </div>
+            </section>
+
+            <!-- Resultado -->
+            <section id="stepResult" class="form-step result-step">
+                <div class="success-animation">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>¡Tabla Curricular Generada Exitosamente!</h2>
+                    <p>La planeación curricular ha sido creada y está lista para usar.</p>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="verTablaGenerada()">
+                        <i class="fas fa-table"></i> Ver Tabla Completa
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportarExcel()">
+                        <i class="fas fa-file-excel"></i> Exportar a Excel
+                    </button>
+                    <button class="btn btn-secondary" onclick="crearPlanClase()">
+                        <i class="fas fa-chalkboard-teacher"></i> Crear Plan de Clase desde esta Planeación
+                    </button>
+                    <button class="btn btn-outline" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i> Volver al Dashboard
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
